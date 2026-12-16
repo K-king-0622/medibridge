@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>医语桥 MediBridge ｜ 跨境医疗多语言课程手册</title>
+  <meta name="description" content="医语桥跨境医疗多语言课程手册，逐科查看培训对象、沟通目标、六个训练模块与考核标准，支持打印及保存为 PDF。">
+  <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #102d43;
+      --text: #364f60;
+      --muted: #536e7d;
+      --teal: #007e76;
+      --line: #dce9ea;
+      --pale: #ecfaf7;
+      font: 14px/1.65 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+      color: var(--ink);
+      background: #eef4f5;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p, dl, dd, ol { margin: 0 }
+    p, dd { color: var(--text) }
+    h2, h3 { line-height: 1.4 }
+    h2 { font-size: 18px }
+    h3 { font-size: 15px }
+    nav {
+      position: sticky; top: 0; z-index: 1; background: #fff;
+      border-bottom: 1px solid var(--line); box-shadow: 0 3px 16px #13334806;
+    }
+    .tools, .tools a, .tools button, header, .brand, .series, .section-head, footer {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tools {
+      width: min(210mm, 100% - 32px); margin: auto; padding: 12px 0;
+      color: var(--ink); font-weight: 600; gap: 14px;
+    }
+    .tools a { text-decoration: none; color: inherit; margin-right: auto }
+    .tools button, .tools select {
+      font: inherit; background: #fff; color: var(--ink); border: 1px solid #c7dcdc;
+      height: 40px; padding: 0 14px; border-radius: 9px; cursor: pointer;
+    }
+    .tools button { border: none; background: var(--teal); color: #fff }
+    .tools button:hover { background: #006960 }
+    .tools a:hover { color: var(--teal) }
+    :focus-visible { outline: 3px solid #4fcbba; outline-offset: 2px }
+    svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+    article {
+      display: flex; flex-direction: column;
+      width: 210mm; min-height: 296mm; margin: 28px auto; padding: 10mm 13mm 9mm;
+      scroll-margin-top: 82px; background: #fff; box-shadow: 0 8px 28px #183e5010;
+    }
+    header, .section-head, footer { justify-content: space-between }
+    header { padding-bottom: 14px; border-bottom: 1px solid var(--line) }
+    .brand { font-weight: 700; font-size: 20px; line-height: 1.1 }
+    .brand small { display: block; font: 700 11px Arial,sans-serif; color: var(--teal); margin-top: 4px }
+    .series { font-weight: 600; gap: 20px }
+    .number { padding-left: 20px; border-left: 1px solid #bdced0; color: var(--muted); font: 500 14px Arial,sans-serif; white-space: nowrap }
+    .number b { color: var(--teal); font-size: 19px }
+    .intro { display: grid; grid-template-columns: 1fr 225px; gap: 26px; align-items: center; margin: 23px 0 20px }
+    .photo { width: 100%; height: 132px; border-radius: 12px; object-fit: cover }
+    .kicker { color: var(--teal); display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 600 }
+    .kicker::before { content: ""; width: 21px; height: 3px; background: #009c90 }
+    .kicker span { color: var(--muted) }
+    h1 { font-size: 29px; line-height: 1.3; margin: 8px 0 10px; letter-spacing: -.02em }
+    dl { background: var(--pale); padding: 16px 18px; border-radius: 12px; display: grid; gap: 8px 18px; grid-template-columns: auto 1fr }
+    dt { color: var(--teal); font-weight: 650 }
+    .section-head { margin: 23px 0 9px }
+    .section-head p { font-size: 13px; color: var(--muted) }
+    ol { list-style: none; padding: 0; border-top: 2px solid var(--teal) }
+    li {
+      display: grid; grid-template-columns: 32px 185px 1fr; align-items: baseline; gap: 10px;
+      padding: 11px 0; border-bottom: 1px solid var(--line);
+    }
+    .order { font: 700 16px Arial,sans-serif; color: var(--teal); font-variant-numeric: tabular-nums }
+    .assessment { margin: 22px 0 }
+    .assessment p { margin-top: 8px }
+    footer { border-top: 1px solid var(--line); padding-top: 13px; margin-top: auto; font-size: 12px; color: var(--muted) }
+    footer strong { font: 700 11px Arial,sans-serif; color: var(--teal); letter-spacing: .08em }
+    @media screen and (max-width: 830px) {
+      article { width: calc(100% - 32px); padding: 28px; min-height: auto; margin: 18px auto }
+      .intro { grid-template-columns: 1fr 30%; gap: 16px }
+      h1 { font-size: 25px }
+      li { grid-template-columns: 30px 164px 1fr }
+    }
+    @media screen and (max-width: 660px) {
+      .tools { width: calc(100% - 28px); gap: 8px; font-size: 13px }
+      .tools select, .tools button { padding: 0 9px }
+      .tools a, .tools button { gap: 4px }
+      .wide { display: none }
+      article { width: 100%; padding: 22px 19px; margin: 0 auto 14px; scroll-margin-top: 65px }
+      .brand { font-size: 17px; gap: 5px; flex-shrink: 0 }
+      .brand img { width: 34px; height: 34px }
+      .brand small { font-size: 10px; margin-top: 3px }
+      .series { gap: 10px; font-size: 13px }
+      .number { padding-left: 10px; font-size: 12px }
+      .number b { font-size: 15px }
+      .intro { display: flex; flex-direction: column-reverse; align-items: stretch; margin: 18px 0 }
+      .photo { height: clamp(132px,40vw,212px) }
+      h1 { font-size: clamp(22px,6vw,26px) }
+      dl { padding: 14px; row-gap: 3px; grid-template-columns: 1fr }
+      dt:not(:first-child) { margin-top: 8px }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 4px }
+      li { grid-template-columns: 24px 1fr; gap: 6px; padding: 14px 0 }
+      li p { grid-column: 2 }
+      footer { flex-wrap: wrap }
+    }
+    @media screen and (max-width: 360px) {
+      .tools svg { display: none }
+      .tools select, .tools button { padding-inline: 5px }
+    }
+    @page { size: A4 portrait; margin: 0 }
+    @media print {
+      :root { background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+      nav { display: none }
+      article { box-shadow: none; margin: 0; break-inside: avoid }
+      article + article { break-before: page }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="手册工具">
+    <div class="tools">
+      <a href="index.html#courses" aria-label="返回课程中心">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
+        <span>返回<span class="wide">课程中心</span></span>
+      </a>
+      <label for="chapter" class="wide">跳转科室</label>
+      <select id="chapter" aria-label="跳转科室"></select>
+      <button type="button" id="print">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 15h12v6H6zM17 12h1"/></svg>
+        打印 / 保存 PDF
+      </button>
+    </div>
+  </nav>
+  <main aria-label="跨境医疗多语言课程手册">
+    <noscript>请在浏览器中启用 JavaScript 后查看课程手册。</noscript>
+  </main>
+  <script src="data/courses.js"></script>
+  <script>
+    const courses = window.COURSES;
+    const chapter = document.getElementById('chapter');
+    const number = n => String(n).padStart(2, '0');
+    chapter.append(...courses.map(c => new Option(c.dept, c.id)));
+    document.querySelector('main').innerHTML = courses.map((c, i) => `
+      <article id="${c.id}" aria-labelledby="title-${c.id}">
+        <header>
+          <div class="brand">
+            <img src="assets/brand.svg" width="41" height="41" alt="">
+            <span>医语桥<small>MediBridge</small></span>
+          </div>
+          <div class="series">
+            <span><span class="wide">跨境医疗多语言</span>课程手册</span>
+            <span class="number"><b>${number(i + 1)}</b> / ${number(courses.length)}</span>
+          </div>
+        </header>
+        <div class="intro">
+          <div>
+            <div class="kicker">${c.dept}<span>·</span>${c.level}<span>·</span>${c.modules.length * 2} 课时</div>
+            <h1 id="title-${c.id}">${c.title}</h1>
+            <p>${c.summary}</p>
+          </div>
+          <img class="photo" src="assets/${c.id}.webp" alt="">
+        </div>
+        <dl>
+          <dt>适合人群</dt><dd>${c.roles.join('、')}</dd>
+          <dt>可选语种</dt><dd>英语、日语、韩语、俄语、法语、德语、西班牙语、阿拉伯语、印尼语（均配中文对照）</dd>
+          <dt>学习目标</dt><dd>${c.goal}</dd>
+        </dl>
+        <section>
+          <div class="section-head">
+            <h2>课程安排</h2>
+            <p>${c.modules.length} 个模块　每模块 2 课时　每课时 45 分钟</p>
+          </div>
+          <ol>${c.modules.map((m, j) => `
+            <li><span class="order" aria-hidden="true">${number(j + 1)}</span><h3>${m.title}</h3><p>${m.detail}</p></li>
+          `).join('')}</ol>
+        </section>
+        <section class="assessment">
+          <h2>结课考核</h2>
+          <p>${c.assessment}</p>
+        </section>
+        <footer>
+          <span>本课程仅用于语言与沟通训练，不构成医疗建议。</span>
+          <strong>MEDIBRIDGE</strong>
+        </footer>
+      </article>
+    `).join('');
+
+    const pages = [...document.querySelectorAll('article')];
+    function locatePage() {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const current = atEnd ? pages[pages.length - 1] : pages.find(page => page.getBoundingClientRect().bottom > 100);
+      if (current && chapter.value !== current.id) chapter.value = current.id;
+    }
+    chapter.addEventListener('change', () => {
+      const page = document.getElementById(chapter.value);
+      page.scrollIntoView();
+      history.replaceState(null, '', '#' + page.id);
+    });
+    window.addEventListener('scroll', locatePage, { passive: true });
+    window.addEventListener('resize', locatePage);
+    window.addEventListener('load', locatePage);
+    document.getElementById('print').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
