@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f7f6f0">
   <title>医语桥 MediBridge ｜ 跨境医疗多语言实战培训</title>
   <meta name="description" content="医语桥为医护人员、医疗翻译和国际医疗服务团队提供跨境医疗语言培训。探索健康体检、外科、内科、心血管等 8 个科室的 9 种外语课程，体验双语情景课堂。">
   <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/mentor.webp" as="image">
+  <link rel="preload" href="assets/reception.webp" as="image">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="academy/editorial.css">
   <script src="data/courses.js" defer></script>
   <script src="data/dialogues.js" defer></script>
   <script src="data/phrases.js" defer></script>
   <script src="data/checklist.js" defer></script>
   <script src="app.js" defer></script>
 </head>
-<body>
+<body class="editorial">
   <a href="#courses" class="skip">跳至课程</a>
   <header id="header">
     <div class="wrap bar">
@@ -24,59 +25,54 @@
         <span>医语桥<small>MediBridge</small></span>
       </a>
       <nav id="nav" aria-label="主导航">
-        <a class="active" href="#home">首页</a>
-        <a href="#courses">课程中心</a>
-        <a href="#classroom">情景课堂</a>
+        <a href="#courses">课程目录</a>
+        <a href="#classroom">情景演练</a>
+        <a href="#membership">会员</a>
         <a href="#enterprise">机构培训</a>
-        <a href="#about">关于我们</a>
+        <button class="nav-saved" data-action="favorites">我的收藏</button>
       </nav>
       <div class="tools">
-        <button data-action="favorites" class="favorite-link" aria-label="我的收藏"><i data-icon="bookmark"></i><span>我的收藏</span><b id="saved-count" hidden></b></button>
-        <button class="btn primary header-contact" data-action="contact">培训咨询<i data-icon="up"></i></button>
+        <button data-action="favorites" class="favorite-link header-saved" aria-label="我的收藏"><i data-icon="bookmark"></i><b id="saved-count" hidden></b></button>
+        <a class="header-login" href="learn.html#account">登录</a>
+        <a class="btn primary header-contact" href="learn.html">我的学习<i data-icon="up"></i></a>
         <button id="menu" class="icon-button" aria-label="打开导航" aria-controls="nav" aria-expanded="false"><i data-icon="menu"></i></button>
       </div>
     </div>
   </header>
 
   <main>
-    <section id="home" class="hero" aria-label="医语桥课程介绍">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span>MEDICAL LANGUAGE TRAINING</p>
-          <h1>跨境医疗<svg class="pulse" viewBox="0 0 132 50" aria-hidden="true"><defs><linearGradient id="beat"><stop stop-color="#029c91"/><stop offset="1" stop-color="#38c9bb"/></linearGradient></defs><path d="M2 27h22l8-11 9 20L52 3l12 44 10-27 6 7h43" stroke="url(#beat)" stroke-width="3.4" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="125" cy="27" r="5" fill="#30c4b6"/></svg><br><em>多语言</em>实战培训</h1>
-          <p class="lead">面向医护人员、医疗翻译与国际医疗服务团队，<br>从预约接待到诊后随访，练习跨语言医患沟通。</p>
+    <section id="home" class="academy-hero" aria-label="医语桥课程介绍">
+      <div class="wrap welcome">
+        <div class="welcome-copy">
+          <p class="editorial-kicker">面向医护、医疗口译与国际患者服务</p>
+          <h1>在诊室里，<br>把话说清楚 <span aria-hidden="true">。</span></h1>
+          <p class="welcome-lead">预约时间怎么核对？患者听不懂检查安排时怎么解释？用目标语言练习从接待到交接的每一步。</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#courses">探索课程<i data-icon="arrow"></i></a>
-            <button class="btn secondary" data-action="trial" data-course="checkup"><i data-icon="playCircle"></i>免费试学</button>
+            <a class="btn primary" href="learn.html?course=checkup&amp;lang=en&amp;unit=6">开始免费演练<i data-icon="arrow"></i></a>
+            <a class="inline-action" href="#courses">浏览科室课程</a>
           </div>
+          <p class="hero-note">覆盖 8 个科室 · 9 种外语 · 全部配中文对照</p>
         </div>
-        <div class="visual">
-          <div class="map"></div>
-          <svg viewBox="0 0 960 580" fill="none" class="routes" aria-hidden="true">
-            <g stroke="#fff" stroke-width="1.5" stroke-linecap="round">
-              <path d="M-75 505Q169 82 562 126T1082 431" opacity=".96"/>
-              <path d="M270 496Q600 -68 1092 194"/>
-              <path d="M-40 398Q180 241 391 285T1092 439" opacity=".84"/>
-              <path d="M71 90Q347 570 1057 273" opacity=".8"/>
-            </g>
-            <g fill="#fff" stroke="#ffffff70" stroke-width="10">
-              <circle cx="96" cy="285" r="4"/><circle cx="388" cy="129" r="5"/><circle cx="813" cy="120" r="5"/><circle cx="899" cy="353" r="5"/><circle cx="184" cy="232" r="4"/>
-            </g>
-          </svg>
-          <img class="mentor" fetchpriority="high" src="assets/mentor.webp" alt="戴着耳机和听诊器的医护人员进行在线沟通">
-          <button class="greeting greet-en" data-greeting="en" aria-label="试听英语问候 Hello"><img src="assets/flags/us.png" alt="">Hello!<i data-icon="wave"></i></button>
-          <button class="greeting greet-ja" data-greeting="ja" aria-label="试听日语问候 こんにちは"><img src="assets/flags/jp.png" alt=""><span lang="ja">こんにちは</span><i data-icon="wave"></i></button>
-          <button class="greeting greet-fr" data-greeting="fr" aria-label="试听法语问候 Bonjour"><img src="assets/flags/fr.png" alt="">Bonjour!<i data-icon="wave"></i></button>
-        </div>
+        <figure class="welcome-media">
+          <img src="assets/reception.webp" width="1280" height="880" fetchpriority="high" alt="医护人员在接诊室与来访者沟通">
+          <figcaption><span>体验课</span><strong>来华体检 · 从预约到报告领取</strong><span>约 5 分钟</span></figcaption>
+        </figure>
       </div>
     </section>
 
+    <div class="learning-sequence">
+      <div class="wrap">
+        <p>每次练一个场景</p>
+        <ol><li>听懂关键信息</li><li>试着自己回应</li><li>对照范例与反馈</li><li>按进度安排复习</li></ol>
+      </div>
+    </div>
+
     <section class="wrap catalog" id="courses" aria-labelledby="course-title">
-      <div class="language-bar" id="language-bar" role="group" aria-label="选择课程语种"></div>
       <div class="section-head">
-        <h2 id="course-title">科室课程</h2>
+        <div><p class="editorial-kicker">课程目录</p><h2 id="course-title">按科室开始学习</h2></div>
         <button class="text-link" id="expand" aria-expanded="false">查看全部课程<i data-icon="arrow"></i></button>
       </div>
+      <div class="language-bar" id="language-bar" role="group" aria-label="选择课程语种"></div>
       <div class="catalog-filters" id="filters" hidden>
         <div class="tabs" id="levels" role="group" aria-label="课程难度"></div>
         <label class="search"><i data-icon="search"></i><input type="search" autocomplete="off" placeholder="搜索科室或课程" aria-label="搜索科室或课程" id="search" maxlength="45"></label>
@@ -89,9 +85,9 @@
     <section class="classroom" id="classroom">
       <div class="wrap practice">
         <div class="lesson-intro">
-          <p class="eyebrow"><span></span>SCENARIO LAB</p>
-          <h2>双语情景课堂</h2>
-          <p>从一句问候到一次完整的病史采集。先听对话，再切换角色跟读，最后用一道情境题检验理解。</p>
+          <p class="editorial-kicker">随时试学</p>
+          <h2>先听患者怎么说</h2>
+          <p>选一个科室，听三句对话。关掉中文提示再听一次，看看你能不能抓住时间、地点和下一步。</p>
           <div class="lesson-selectors" id="lesson-selectors"></div>
           <button class="btn primary" id="start-class" data-action="trial">进入试学<i data-icon="arrow"></i></button>
         </div>
@@ -104,16 +100,30 @@
       </div>
     </section>
 
+    <section class="membership" id="membership">
+      <div class="wrap membership-inner">
+        <div>
+          <p class="editorial-kicker">个人学习</p>
+          <h2>从免费体验到持续练习</h2>
+          <p>先用一次完整的体检接待演练选定学习方向。需要系统练习时，再选个人会员。</p>
+        </div>
+        <div class="plan-summary">
+          <div><h3>免费体验</h3><p>各科室首个模块、科室对话，以及英语和印尼语体检接待案例。</p><a class="inline-action" href="learn.html">进入学习台</a></div>
+          <div><h3>个人会员</h3><p>各科室完整模块、英语和印尼语综合案例及间隔复习。提供月度及年度预付。</p><a class="inline-action" href="learn.html#membership">查看开通方式</a></div>
+        </div>
+      </div>
+    </section>
+
     <section class="enterprise wrap" id="enterprise">
       <div class="enterprise-photo"><img loading="lazy" src="assets/training.webp" alt="医疗团队开展线上小组培训"></div>
       <div>
-        <p class="eyebrow"><span></span>FOR ORGANIZATIONS</p>
+        <p class="editorial-kicker">机构培训</p>
         <h2>为机构定制培训方案</h2>
         <p>面向医院国际部、体检中心和跨境医疗服务机构，按团队岗位、服务语种和接诊流程安排实训。</p>
         <ol class="steps">
-          <li><b>01</b><div><h3>评估岗位需求</h3>梳理高频沟通场景，确定参训人员及目标语种。</div></li>
-          <li><b>02</b><div><h3>设计分组演练</h3>以脱敏案例编排医护、患者和口译三方角色任务。</div></li>
-          <li><b>03</b><div><h3>考核与复盘</h3>按信息准确性、沟通完整度和职业边界逐项反馈。</div></li>
+          <li><div><h3>评估岗位需求</h3>梳理高频沟通场景，确定参训人员及目标语种。</div></li>
+          <li><div><h3>设计分组演练</h3>以脱敏案例编排医护、患者和口译三方角色任务。</div></li>
+          <li><div><h3>考核与复盘</h3>按信息准确性、沟通完整度和职业边界逐项反馈。</div></li>
         </ol>
         <button class="btn primary" data-action="contact" data-team="true">咨询机构培训<i data-icon="up"></i></button>
       </div>
@@ -121,7 +131,7 @@
     <section class="about" id="about">
       <div class="wrap">
         <div class="about-intro">
-          <p class="eyebrow"><span></span>ABOUT MEDIBRIDGE</p>
+          <p class="editorial-kicker">医语桥</p>
           <h2>关于医语桥</h2>
           <p>医语桥专注于跨境医疗语言培训。我们把就医流程拆成可以反复练习的对话，从准确核对一项信息开始，帮助不同语言背景的医患双方听懂彼此。</p>
           <button class="text-link" data-action="contact">联系课程顾问<i data-icon="arrow"></i></button>
@@ -129,7 +139,7 @@
         <div class="faq">
           <h3>常见问题</h3>
           <details><summary>没有医学背景可以参加吗？</summary><p>可以从健康体检等入门课开始。建议已有目标语种的日常会话基础。涉及临床判断的内容需由合资格的医护人员说明。</p></details>
-          <details><summary>一门课学多久？如何考核？</summary><p>每门课设 6 个模块，每模块 2 课时，每课时 45 分钟。课程结束后，通过分角色演练和任务评分检验沟通能力。每门课的评分要求见课程大纲。</p></details>
+          <details><summary>一门课学多久？如何考核？</summary><p>每个科室的线上学习路径包含 6 个练习模块。机构培训按每模块 2 课时、每课时 45 分钟设计，结课模拟任务和评分要求见课程手册。</p></details>
           <details><summary>有哪些授课语种和形式？</summary><p>英语、日语、韩语、俄语、西班牙语、法语、德语、阿拉伯语与印尼语均提供中文对照。可选择线上情景练习，机构可咨询小组课或集中内训安排。</p></details>
           <details><summary>课程能作为行医或执业资格证明吗？</summary><p>课程仅用于语言与沟通能力训练，不授予行医、医疗口译或其他执业资格。练习内容不构成诊疗意见。</p></details>
         </div>

@@ -1,0 +1,142 @@
+:root:has(.editorial) {
+  --ink: #192d28;
+  --text: #42534c;
+  --sub: #52645c;
+  --teal: #285744;
+  --deep: #204b3a;
+  --pale: #edf2e9;
+  --line: #dce2d8;
+  --paper: #f7f6ef;
+  --rust: #9a5039;
+  --base: 1200px;
+  --gutter: 5%;
+  --bar: 72px;
+  --btn: 6px;
+  --radius: 8px;
+  font-family: "Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+.editorial { background: #fbfaf7 }
+.editorial h2 { font-size: clamp(28px,3vw,42px); letter-spacing: -.035em }
+.editorial .btn { border-radius: 6px; box-shadow: none }
+.editorial .primary { background: var(--teal) }
+.editorial .primary:hover { background: #1d4233 }
+.editorial .secondary { border-color: #afbbb0; color: var(--deep); background: #fff }
+.editorial #header { background: #fbfaf7f7; border-bottom: 1px solid #e6e6dc; box-shadow: none }
+.editorial nav { padding: 0; gap: clamp(18px,3vw,42px) }
+.editorial nav a { font-size: 15px }
+.editorial .nav-saved { display: none }
+.editorial nav .active:after { width: 16px; left: calc(50% - 8px); height: 2px; bottom: 15px }
+.editorial .brand img { width: 40px; height: 40px; filter: saturate(.47) brightness(.85) }
+.editorial .brand span { font-size: 21px; letter-spacing: .035em }
+.editorial .brand small { font-size: 11px; letter-spacing: .06em; color: #3f6a54 }
+.editorial .tools { gap: 18px }
+.editorial .header-contact { font-size: 14px; height: 40px; padding: 0 14px }
+.header-login { font-size: 14px; white-space: nowrap; padding: 7px 2px }
+.header-login:hover { text-decoration: underline; text-underline-offset: 4px }
+.editorial .header-saved { border-right: 1px solid var(--line); padding-right: 13px }
+.editorial .favorite-link b { right: 6px }
+.academy-hero { background: var(--paper); padding-block: clamp(42px,5.2vw,88px) clamp(40px,4.5vw,64px) }
+.welcome { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px,6vw,86px); align-items: center }
+.welcome-copy { min-width: 0 }
+.editorial-kicker { color: var(--rust); font-weight: 640; letter-spacing: .09em; font-size: 14px; margin-bottom: 16px }
+.editorial .welcome h1 { margin: 0 0 20px; font-size: clamp(50px,5.55vw,83px); letter-spacing: -.06em; line-height: 1.13; color: var(--ink); font-weight: 750; text-wrap: nowrap }
+.welcome h1 span { color: var(--rust); font-size: .67em; vertical-align: .13em; margin-left: -.18em }
+.welcome-lead { font-size: clamp(16px,1.44vw,19px); line-height: 1.85; color: var(--text); max-width: 405px }
+.editorial .hero-actions { margin-top: 30px; gap: 19px; flex-wrap: wrap; align-items: center }
+.editorial .hero-actions .btn { height: 48px; border-radius: 6px; font-size: 15px; padding-inline: 17px }
+.inline-action { display: inline-flex; align-items: center; gap: 7px; text-decoration: underline; text-underline-offset: 5px; font-size: 15px; font-weight: 600; color: var(--deep) }
+.inline-action:hover { color: var(--rust) }
+.hero-note { color: var(--sub); margin-top: 22px; font-size: 13px; font-weight: 500 }
+.welcome-media { margin: 0; overflow: hidden; border: 1px solid #e1e1d6; border-radius: 9px; background: #fff }
+.welcome-media img { width: 100%; height: auto; aspect-ratio: 1.55; object-fit: cover; object-position: center 42%; background: #e4e7df }
+.welcome-media figcaption { display: flex; align-items: center; gap: 13px; padding: 14px 17px; line-height: 1.5; font-size: 14px }
+.welcome-media figcaption span:first-child { font-weight: 650; color: var(--rust); padding-right: 12px; border-right: 1px solid var(--line); flex: none }
+.welcome-media figcaption span:last-child { margin-left: auto; color: var(--sub); white-space: nowrap; font-size: 13px }
+.learning-sequence { background: #eef0e6; border-block: 1px solid #e0e4d9 }
+.learning-sequence .wrap { min-height: 65px; display: flex; align-items: center; gap: 28px }
+.learning-sequence p { padding-right: 28px; border-right: 1px solid #c7d0c3; font-weight: 650; flex-shrink: 0 }
+.learning-sequence ol { display: flex; list-style: none; align-items: center; padding: 0; gap: clamp(15px,3vw,43px); color: var(--text); font-size: 14px }
+.learning-sequence li + li::before { content: "→"; display: inline-block; color: #758a7a; margin-right: clamp(15px,3vw,43px) }
+.editorial .catalog { margin-top: 0; padding-block: clamp(46px,5.8vw,84px); scroll-margin-top: 4px }
+.editorial .section-head { align-items: end; margin: 0 0 18px }
+.editorial .section-head .editorial-kicker { margin-bottom: 7px }
+.editorial .text-link { color: var(--deep) }
+.editorial .language-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 0; margin-bottom: 21px; background: transparent; border: 0; box-shadow: none }
+.editorial .lang { display: inline-flex; flex-direction: row; width: auto; padding: 5px 10px; line-height: 1.45; gap: 6px; border: 1px solid #dbe0d4; background: #fbfaf7; color: var(--text); border-radius: 999px; font-size: 13px }
+.editorial .lang:first-child { margin: 0 }
+.editorial .lang .flag { width: 17px; height: 17px; flex: none; box-shadow: none }
+.editorial .lang:first-child .flag { background: transparent; color: currentColor }
+.editorial .lang:first-child .icon { width: 15px; height: 15px }
+.editorial .lang:hover,.editorial .lang[aria-pressed="true"] { background: var(--pale); color: var(--deep); border-color: #94a995 }
+.editorial .course { border-radius: 8px; border-color: #dddfd6; background: #fff }
+.editorial .course:hover,.editorial .course:focus-within { transform: translateY(-2px); box-shadow: 0 4px 12px #1c402911 }
+.editorial .cover { aspect-ratio: 1.85 }
+.editorial .cover>img { filter: saturate(.78) }
+.editorial .tag { border-radius: 4px; font-size: 12px; padding: 4px 8px }
+.editorial .card-body p { color: var(--sub) }
+.editorial .meta strong { color: var(--deep) }
+.editorial .card-body h3 button:focus-visible { outline-offset: 2px }
+.editorial .classroom { background: #ecf0e7; border-block: 1px solid #dfe5d9 }
+.editorial .sample { border-radius: 9px; border: 1px solid #dce1d6; box-shadow: none }
+.editorial .sample-heading .plain,.editorial .line b { color: var(--deep) }
+.editorial .handout { border-color: #c4d1c4 }
+.editorial .handout-icon { border-radius: 8px }
+.membership { background: #f1ede2; border-bottom: 1px solid #e6e2d7; padding: clamp(50px,6vw,88px) 0 }
+.membership-inner { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 42px }
+.membership-inner > div > p:last-child { margin-top: 12px; color: var(--text); max-width: 33ch }
+.plan-summary { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px }
+.plan-summary div { padding: 22px; border: 1px solid #dbdfd1; border-radius: 8px; background: #fbfaf7; display: flex; flex-direction: column; gap: 10px }
+.plan-summary h3 { font-size: 19px }
+.plan-summary p { flex: 1; color: var(--sub); font-size: 15px }
+.editorial .enterprise-photo { border-radius: 8px }
+.editorial .enterprise-photo img { filter: saturate(.76) }
+.editorial .steps li { border-top: 1px solid var(--line); padding-top: 10px }
+.editorial .about { background: #eef0e8 }
+.editorial .top-link { border-color: #bbcabc }
+.editorial .dialog-body input { accent-color: var(--deep) }
+
+@media (max-width: 950px) {
+  .welcome { gap: 29px }
+  .editorial .welcome h1 { font-size: clamp(45px,6.1vw,62px) }
+  .editorial .tools { gap: 13px }
+  .welcome-media figcaption { gap: 9px; font-size: 12px; padding: 11px }
+  .welcome-media figcaption span:last-child { font-size: 12px }
+}
+@media (max-width: 880px) {
+  .editorial .header-saved { display: none }
+  .editorial .nav-saved { display: block; width: 100%; padding: 13px 0; border-top: 1px solid var(--line); font-size: 15px; font-weight: 500 }
+}
+@media (max-width: 720px) {
+  :root:has(.editorial) { --bar: 62px }
+  .editorial .brand img { width: 35px; height: 35px }
+  .editorial .brand span { font-size: 18px }
+  .editorial .brand small { font-size: 10px }
+  .editorial .header-contact { padding: 0 10px; height: 36px; font-size: 13px; gap: 4px }
+  .editorial .header-contact .icon { display: none }
+  .editorial .tools { gap: 9px }
+  .editorial #menu { width: 33px }
+  .editorial-kicker { font-size: 13px; margin-bottom: 9px }
+  .academy-hero { padding-block: 30px 24px }
+  .welcome { grid-template-columns: 1fr; gap: 20px }
+  .editorial .welcome h1 { font-size: clamp(48px,9.9vw,66px); margin-bottom: 12px }
+  .welcome-lead { font-size: 15px }
+  .editorial .hero-actions { justify-content: start; margin-top: 16px; gap: 14px }
+  .editorial .hero-actions .btn { height: 43px; padding-inline: 12px; font-size: 14px }
+  .inline-action { font-size: 14px }
+  .hero-note { margin-top: 13px; font-size: 12px }
+  .welcome-media img { aspect-ratio: 1.9 }
+  .learning-sequence .wrap { flex-wrap: wrap; gap: 6px; padding-block: 12px }
+  .learning-sequence p { border: 0; width: 100%; font-size: 14px; padding: 0 }
+  .learning-sequence ol { width: 100%; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 12px }
+  .learning-sequence li + li::before { margin-right: 7px }
+  .editorial .language-bar { gap: 6px; margin-bottom: 16px }
+  .editorial .lang { font-size: 12px; padding: 4px 7px }
+  .editorial .lang .flag { width: 13px; height: 13px }
+  .editorial .section-head { gap: 6px }
+  .editorial .section-head .text-link { font-size: 12px }
+  .editorial h2 { font-size: 27px }
+  .membership-inner { grid-template-columns: 1fr; gap: 19px }
+  .plan-summary div { padding: 13px; gap: 7px }
+  .plan-summary h3 { font-size: 16px }
+  .plan-summary p { font-size: 13px }
+}

@@ -76,7 +76,7 @@ function card(c) {
     <div class="card-body">
       <h3><button data-action="detail" data-course="${c.id}">${c.title}</button></h3>
       <p>${c.summary}</p>
-      <div class="meta"><span>${icon('clock')}12 课时</span><span>${icon('globe')}${state.lang === 'all' ? '9 种语言' : langs[state.lang][0]}</span><strong>${c.level}</strong></div>
+      <div class="meta"><span>${icon('clock')}6 个模块</span><span>${icon('globe')}${state.lang === 'all' ? '9 种语言' : langs[state.lang][0]}</span><strong>${c.level}</strong></div>
     </div>${bookmark(c)}
   </article>`;
 }
@@ -88,7 +88,7 @@ function updateCatalog() {
     [c.dept,c.title,c.summary,c.roles.join(''),...c.modules.map(m => m.title)].some(t => t.toLowerCase().includes(term)));
   $('#grid').innerHTML = (state.expanded ? results : COURSES.slice(0,4)).map(card).join('') ||
     '<div class="empty"><p>没有匹配的课程，换个科室或难度试试。</p><button class="text-link" data-action="reset">清除筛选</button></div>';
-  $('#course-title').innerHTML = (state.lang === 'all' ? '' : `<span>${langs[state.lang][0]} · </span>`) + '科室课程';
+  $('#course-title').innerHTML = (state.lang === 'all' ? '' : `<span>${langs[state.lang][0]} · </span>`) + (state.lang === 'all' ? '按科室开始学习' : '科室课程');
   $('#filters').hidden = !state.expanded;
   $('#expand').setAttribute('aria-expanded', state.expanded);
   $('#expand').innerHTML = state.expanded ? '收起课程'+icon('top') : '查看全部课程'+icon('arrow');
@@ -147,7 +147,7 @@ menu.onclick = () => toggleMenu(!$('#nav').classList.contains('visible'));
 document.addEventListener('keydown',e => { if(e.key === 'Escape') toggleMenu(false); });
 const links = $$('#nav a');
 function highlightSection() {
-  let active = links.filter(a => $(a.hash).getBoundingClientRect().top <= $('#header').offsetHeight + 120).pop() || links[0];
+  let active = links.filter(a => $(a.hash).getBoundingClientRect().top <= $('#header').offsetHeight + 120).pop();
   if (scrollY + innerHeight >= document.documentElement.scrollHeight - 5) active = links.at(-1);
   links.forEach(a => {
     a.classList.toggle('active',a === active);
@@ -323,7 +323,7 @@ function showDetail(c,l) {
       <button class="text-link" data-action="examples">下载双语例句${icon('download')}</button>
       <a href="handbook.html#${c.id}" target="_blank" rel="noopener" class="text-link">查看课程手册${icon('up')}</a>
     </div>
-    <div class="modal-actions">${action('contact','咨询本课',null,'secondary')}${action('trial','免费试学','playCircle')}</div>`);
+    <div class="modal-actions">${action('trial','试听科室对话','playCircle','secondary')}<a class="btn primary" href="learn.html?course=${c.id}&amp;lang=${l}&amp;unit=0">开始学习${icon('arrow')}</a></div>`);
 }
 function showFavorites() {
   present('学习中心',`<h2 id="dialog-title">我的收藏</h2>
